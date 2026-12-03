@@ -36,8 +36,6 @@ async function handleContact(request, env) {
     } catch (err) {
       console.error('Lead email failed', id, err.message);
     }
-  } else {
-    console.warn('SMTP_PASS not set; lead saved to KV only', id);
   }
   return json({ ok: true });
 }

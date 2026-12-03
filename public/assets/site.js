@@ -24,6 +24,14 @@
         const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error(data.error || 'Something went wrong');
+        // Email the lead to Ryan via FormSubmit (sent from the visitor's browser).
+        const fd = new FormData(form);
+        await fetch('https://formsubmit.co/ajax/ryan@epoxyelitellc.com', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ _subject: 'New quote request: ' + String(fd.get('name') || '').slice(0, 80), _template: 'table', _captcha: 'false',
+            _replyto: fd.get('email'), Name: fd.get('name'), Email: fd.get('email'), Phone: fd.get('phone') || '(not given)',
+            'Project details': fd.get('message'), Page: location.pathname }),
+        }).catch(() => {});
         form.reset();
         status.classList.add('is-ok');
         status.textContent = "Thanks! We got your message and will reach out shortly.";

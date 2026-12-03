@@ -10,7 +10,9 @@ The website for [epoxyelitellc.com](https://epoxyelitellc.com), hosted on Cloudf
   quote form at `/api/contact`. Each submission is saved in the `LEADS` KV store and emailed
   to `LEAD_TO` through Google Workspace SMTP (`src/smtp.js`), signed in as `SMTP_USER` with the
   app password stored as the Worker secret `SMTP_PASS` (set it in the Cloudflare dashboard:
-  Workers & Pages › epoxyelite-site › Settings › Variables and Secrets).
+  Workers & Pages › epoxyelite-site › Settings › Variables and Secrets). The browser also
+  sends each lead to ryan@epoxyelitellc.com through FormSubmit (formsubmit.co, see
+  `public/assets/site.js`); remove that call once the SMTP secret is set, or Ryan gets two emails.
 - Every push to `main` deploys automatically through `.github/workflows/deploy.yml`.
   It needs a repository secret named `CLOUDFLARE_API_TOKEN`.
 
