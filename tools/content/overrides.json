@@ -1,0 +1,121 @@
+{
+ "*": {
+  "replace": [
+   [
+    "contact@brixies.co",
+    "ryan@epoxyelitellc.com"
+   ]
+  ]
+ },
+ "/contact-us/": {
+  "replace": [
+   [
+    "(512) 883-4402",
+    "(830) 267-2964"
+   ],
+   [
+    "href=\"tel:(512) 883-4402\"",
+    "href=\"tel:+18302672964\""
+   ],
+   [
+    "href=\"mailto:contact@brixies.co\"",
+    "href=\"mailto:ryan@epoxyelitellc.com\""
+   ],
+   [
+    ", give us a call, or visit us in person.",
+    " or give us a call."
+   ]
+  ]
+ },
+ "/about-your-flooring-experts/": {
+  "remove": [
+   ".flooring-reviews"
+  ]
+ },
+ "/epoxy-faq/": {
+  "remove": [
+   ".faq-section__tab-menu",
+   ".faq-section__tab-panel:nth-of-type(2)"
+  ]
+ },
+ "/2025/03/24/epoxy-vs-traditional-flooring-making-the-right-choice-for-your-home/": {
+  "remove": [
+   ".single-post-3-hero__info-container",
+   ".single-post-3-hero__tax-container",
+   ".single-post-3__share-container",
+   ".single-post-3__post-navigation",
+   ".single-post-3__divider",
+   ".single-post-3-hero__breadcrumbs"
+  ]
+ },
+ "/2025/05/19/the-benefits-of-epoxy-flooring-for-pet-owners/": {
+  "remove": [
+   ".single-post-3-hero__info-container",
+   ".single-post-3-hero__tax-container",
+   ".single-post-3__share-container",
+   ".single-post-3__post-navigation",
+   ".single-post-3__divider",
+   ".single-post-3-hero__breadcrumbs"
+  ]
+ },
+ "/2025/02/24/epoxy-flooring-trends-whats-hot-in-2025/": {
+  "remove": [
+   ".single-post-3-hero__info-container",
+   ".single-post-3-hero__tax-container",
+   ".single-post-3__share-container",
+   ".single-post-3__post-navigation",
+   ".single-post-3__divider",
+   ".single-post-3-hero__breadcrumbs"
+  ]
+ },
+ "/2025/04/21/planning-your-epoxy-flooring-project-a-step-by-step-guide/": {
+  "remove": [
+   ".single-post-3-hero__info-container",
+   ".single-post-3-hero__tax-container",
+   ".single-post-3__share-container",
+   ".single-post-3__post-navigation",
+   ".single-post-3__divider",
+   ".single-post-3-hero__breadcrumbs"
+  ]
+ },
+ "/2025/04/07/why-epoxy-flooring-is-the-ultimate-upgrade-for-your-garage/": {
+  "remove": [
+   ".single-post-3-hero__info-container",
+   ".single-post-3-hero__tax-container",
+   ".single-post-3__share-container",
+   ".single-post-3__post-navigation",
+   ".single-post-3__divider",
+   ".single-post-3-hero__breadcrumbs"
+  ]
+ },
+ "/2025/04/07/commercial-epoxy-floors-the-perfect-mix-of-style-and-strength/": {
+  "remove": [
+   ".single-post-3-hero__info-container",
+   ".single-post-3-hero__tax-container",
+   ".single-post-3__share-container",
+   ".single-post-3__post-navigation",
+   ".single-post-3__divider",
+   ".single-post-3-hero__breadcrumbs"
+  ]
+ },
+ "/2025/04/07/metallic-epoxy-floors-the-ultimate-statement-for-modern-homes/": {
+  "remove": [
+   ".single-post-3-hero__info-container",
+   ".single-post-3-hero__tax-container",
+   ".single-post-3__share-container",
+   ".single-post-3__post-navigation",
+   ".single-post-3__divider",
+   ".single-post-3-hero__breadcrumbs"
+  ]
+ },
+ "/2025/06/05/innovative-designs-customizing-your-epoxy-floor/": {
+  "remove": [
+   ".single-post-3-hero__info-container",
+   ".single-post-3-hero__tax-container",
+   ".single-post-3__share-container",
+   ".single-post-3__post-navigation",
+   ".single-post-3__divider",
+   ".single-post-3-hero__breadcrumbs"
+  ]
+ }
+}

@@ -1,0 +1,11 @@
+<form class="quote-form" action="/api/contact" method="post" novalidate>
+  <div class="quote-form__row">
+    <label>Name<input name="name" type="text" autocomplete="name" placeholder="Your name" required></label>
+    <label>Phone<input name="phone" type="tel" autocomplete="tel" placeholder="Your phone number"></label>
+  </div>
+  <label>Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+  <label>Tell us about your project<textarea name="message" rows="4" placeholder="Garage, basement, shop floor? Approximate size?" required></textarea></label>
+  <label class="hp" aria-hidden="true">Leave blank<input name="company" type="text" tabindex="-1" autocomplete="off"></label>
+  <button class="btn" type="submit">Request My Free Quote</button>
+  <p class="quote-form__status" role="status" aria-live="polite"></p>
+</form>
