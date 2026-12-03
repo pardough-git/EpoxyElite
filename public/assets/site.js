@@ -1,12 +1,35 @@
 (() => {
   const t = document.querySelector('.nav-toggle');
   const nav = document.getElementById('site-nav');
-  if (t && nav) t.addEventListener('click', () => {
-    const open = t.getAttribute('aria-expanded') === 'true';
-    t.setAttribute('aria-expanded', String(!open));
-    nav.classList.toggle('is-open', !open);
-    document.body.classList.toggle('nav-open', !open);
-  });
+  const header = document.querySelector('.site-header');
+  if (t && nav) {
+    // Mobile extras: a call button in the bar, a call button in the menu, and submenu toggles.
+    const call = document.createElement('a');
+    call.className = 'nav-call'; call.href = 'tel:+18303354347'; call.setAttribute('aria-label', 'Call (830) 335-4347');
+    call.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>';
+    t.before(call);
+    const cta = nav.querySelector('.nav__cta');
+    if (cta) { const c2 = document.createElement('a'); c2.className = 'btn btn--ghost nav__call-btn'; c2.href = 'tel:+18303354347'; c2.textContent = 'Call (830) 335-4347'; cta.appendChild(c2); }
+    nav.querySelectorAll('.has-sub').forEach((li, i) => {
+      const sub = li.querySelector('ul'); const label = li.querySelector('a').textContent.trim();
+      sub.id = sub.id || 'subnav-' + i;
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'sub-toggle'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', sub.id); b.setAttribute('aria-label', 'Show ' + label + ' pages');
+      b.addEventListener('click', () => { const open = !li.classList.contains('is-expanded'); li.classList.toggle('is-expanded', open); b.setAttribute('aria-expanded', String(open)); });
+      li.querySelector('a').after(b);
+    });
+    const here = location.pathname;
+    nav.querySelectorAll('a[href]').forEach(a => { if (a.getAttribute('href') === here) { a.setAttribute('aria-current', 'page'); const li = a.closest('.has-sub'); if (li && li.querySelector('ul').contains(a)) { li.classList.add('is-expanded'); li.querySelector('.sub-toggle').setAttribute('aria-expanded', 'true'); } } });
+    const setOpen = open => {
+      if (open && header) document.documentElement.style.setProperty('--hdr', Math.max(0, header.getBoundingClientRect().bottom) + 'px');
+      t.setAttribute('aria-expanded', String(open)); t.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      nav.classList.toggle('is-open', open); document.body.classList.toggle('nav-open', open);
+    };
+    t.addEventListener('click', () => setOpen(t.getAttribute('aria-expanded') !== 'true'));
+    nav.addEventListener('click', e => { if (e.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); t.focus(); } });
+    matchMedia('(min-width: 1021px)').addEventListener('change', e => { if (e.matches) setOpen(false); });
+  }
   document.querySelectorAll('[data-year]').forEach(e => e.textContent = new Date().getFullYear());
   // Missing images: hide the broken icon but keep the layout box.
   document.querySelectorAll('main img').forEach(img => {

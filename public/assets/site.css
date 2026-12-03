@@ -73,24 +73,40 @@ main a[class*="btn-outline"], main a.btn--secondary { background: transparent; c
 .nav-toggle { display: none; background: none; border: 0; padding: 10px; cursor: pointer; }
 .nav-toggle span { display: block; width: 24px; height: 2px; background: #fff; margin: 5px 0; transition: .2s; }
 
+.nav-call, .sub-toggle, .nav__call-btn { display: none !important; }
+@media (max-width: 1020px) { .nav-call { display: inline-flex !important; } .sub-toggle { display: inline-flex !important; } .nav__call-btn { display: inline-flex !important; } }
 @media (max-width: 1020px) {
-  .topbar span:first-child { display: none; }
-  .topbar .wrap { justify-content: center; }
-  .topbar a { margin: 0 10px; }
-  .nav-toggle { display: block; }
-  .nav { position: fixed; inset: 0; top: 0; background: var(--ink); padding: 110px var(--gutter) 40px; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; z-index: -1; }
-  .nav.is-open { opacity: 1; visibility: visible; }
+  .topbar { display: none; }
+  .navbar { backdrop-filter: none; background: var(--ink); }
+  .navbar .wrap { min-height: 64px; gap: 8px; }
+  .brand { margin-right: auto; }
+  .nav-call { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: var(--gold); color: var(--ink); }
+  .nav-call svg { width: 20px; height: 20px; }
+  .nav-toggle { display: inline-flex; flex-direction: column; justify-content: center; align-items: center; width: 44px; height: 44px; padding: 0; margin-right: -8px; }
+  .nav { position: fixed; left: 0; right: 0; top: var(--hdr, 64px); bottom: 0; background: var(--ink); padding: 8px var(--gutter) calc(24px + env(safe-area-inset-bottom)); overflow-y: auto; overscroll-behavior: contain; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity .2s, transform .2s, visibility .2s; z-index: 49; border-top: 1px solid rgba(255,255,255,.08); }
+  .nav.is-open { opacity: 1; visibility: visible; transform: none; }
   .nav > ul { flex-direction: column; align-items: stretch; gap: 0; }
-  .nav a { font-size: 1.05rem; padding: 14px 4px; border-bottom: 1px solid rgba(255,255,255,.06); border-radius: 0; }
-  .nav .has-sub ul { position: static; opacity: 1; visibility: visible; transform: none; background: none; box-shadow: none; padding: 0 0 8px 14px; min-width: 0; }
-  .nav .has-sub ul a { font-size: .95rem; color: #b9bec5; border: 0; padding: 10px 4px; }
+  .nav > ul > li { border-bottom: 1px solid rgba(255,255,255,.08); }
+  .nav > ul > li > a { font-size: 1.1rem; padding: 18px 4px; border-radius: 0; }
+  .nav .has-sub { display: grid; grid-template-columns: 1fr auto; align-items: center; }
   .nav .has-sub > a::after { display: none; }
-  .nav__cta { margin: 24px 0 0; }
-  .nav__cta .btn { width: 100%; padding: 1.1em; border-bottom: 0; }
+  .sub-toggle { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; background: rgba(255,255,255,.06); border: 0; border-radius: 10px; color: #fff; cursor: pointer; }
+  .sub-toggle::before { content: ""; width: 9px; height: 9px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); transition: transform .2s; }
+  .sub-toggle[aria-expanded="true"]::before { transform: translateY(2px) rotate(-135deg); }
+  .sub-toggle[aria-expanded="true"] { background: var(--gold); color: var(--ink); }
+  .nav .has-sub ul { grid-column: 1 / -1; position: static; display: none; opacity: 1; visibility: visible; transform: none; background: rgba(255,255,255,.04); box-shadow: none; border-radius: 10px; padding: 6px; margin: 0 0 14px; min-width: 0; }
+  .nav .has-sub.is-expanded ul { display: block; }
+  .nav .has-sub:hover ul, .nav .has-sub:focus-within ul { transform: none; }
+  .nav .has-sub ul a { font-size: 1rem; color: #d3d7dc; padding: 14px 12px; border-radius: 8px; }
+  .nav a[aria-current="page"], .nav .has-sub ul a[aria-current="page"] { color: var(--gold-2); }
+  .nav > ul > li.nav__cta { border: 0; margin: 24px 0 0; display: grid; gap: 12px; }
+  .nav__cta .btn, .nav > ul > li.nav__cta > a { width: 100%; padding: 1.15em; font-size: 1.05rem; border-radius: 999px; }
+  .nav-toggle span { margin: 3px 0; }
+  .nav__cta .btn--ghost { background: transparent !important; color: #fff !important; border-color: rgba(255,255,255,.35) !important; }
   body.nav-open { overflow: hidden; }
-  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
   .nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
-  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+  .nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
 }
 
 /* ---------- Generic section system ---------- */
