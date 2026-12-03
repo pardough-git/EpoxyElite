@@ -47,5 +47,10 @@ def floor(tex, out):
 
 MERINO = [((112,116,122),30),((84,88,95),14),((86,86,118),24),((172,124,78),18),((226,200,186),14)]
 MOON = [((196,194,191),30),((168,166,164),20),((222,220,217),22),((240,238,234),18),((146,144,142),10)]
-floor(texture(MERINO, 7), sys.argv[1] + '/FB-971_MERINO_1.4.jpg')
-floor(texture(MOON, 11), sys.argv[1] + '/FB-906_MOONMIST_1.4.jpg')
+CHICKADEE = [((226,214,190),28),((206,182,150),18),((136,132,126),18),((62,50,48),14),((242,240,236),14),((176,170,160),8)]
+CANYON = [((228,218,198),26),((198,186,166),20),((194,98,60),18),((62,140,160),16),((60,50,50),14),((240,236,226),6)]
+JOBS = {'merino': (MERINO, 7, 'FB-971_MERINO_1.4.jpg'), 'moonmist': (MOON, 11, 'FB-906_MOONMIST_1.4.jpg'),
+        'chickadee': (CHICKADEE, 13, 'FB-967_CHICKADEE_1.4.jpg'), 'coldwater': (CANYON, 17, 'FB-304_COLDWATERCANYON_1.4.jpg')}
+for name in (sys.argv[2:] or JOBS):
+    pal, seed, fn = JOBS[name]
+    floor(texture(pal, seed), sys.argv[1] + '/' + fn)
