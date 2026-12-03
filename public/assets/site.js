@@ -10,7 +10,7 @@
   document.querySelectorAll('[data-year]').forEach(e => e.textContent = new Date().getFullYear());
   // Missing images: hide the broken icon but keep the layout box.
   document.querySelectorAll('main img').forEach(img => {
-    const mark = () => { if (img.dataset.ph) return; img.dataset.ph = '1'; img.classList.add('img-missing'); img.src = '/assets/placeholder.svg'; };
+    const mark = () => { if (img.dataset.ph) return; const tile = img.closest('ul li'); if (tile && tile.closest('[class*="gallery"], [class*="swatch"], .isotope')) { tile.hidden = true; tile.style.display = 'none'; return; } img.dataset.ph = '1'; img.classList.add('img-missing'); img.src = '/assets/placeholder.svg'; };
     if (img.complete && img.naturalWidth === 0) mark(); else img.addEventListener('error', mark);
   });
   document.querySelectorAll('form.quote-form').forEach(form => {

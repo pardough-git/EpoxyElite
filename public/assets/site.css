@@ -78,8 +78,8 @@ main a[class*="btn-outline"], main a.btn--secondary { background: transparent; c
   .topbar .wrap { justify-content: center; }
   .topbar a { margin: 0 10px; }
   .nav-toggle { display: block; }
-  .nav { position: fixed; inset: 0; top: 0; background: var(--ink); padding: 110px var(--gutter) 40px; overflow-y: auto; transform: translateX(100%); transition: transform .25s; z-index: -1; }
-  .nav.is-open { transform: none; }
+  .nav { position: fixed; inset: 0; top: 0; background: var(--ink); padding: 110px var(--gutter) 40px; overflow-y: auto; opacity: 0; visibility: hidden; transition: opacity .2s, visibility .2s; z-index: -1; }
+  .nav.is-open { opacity: 1; visibility: visible; }
   .nav > ul { flex-direction: column; align-items: stretch; gap: 0; }
   .nav a { font-size: 1.05rem; padding: 14px 4px; border-bottom: 1px solid rgba(255,255,255,.06); border-radius: 0; }
   .nav .has-sub ul { position: static; opacity: 1; visibility: visible; transform: none; background: none; box-shadow: none; padding: 0 0 8px 14px; min-width: 0; }
@@ -142,7 +142,7 @@ main img.img-missing { min-height: 160px; width: 100%; font-size: 0; color: tran
 .value-prop-section h2, .key-benefits h2, .value-prop-section dt, .key-benefits h3, .key-benefits h4 { color: #fff; }
 .value-prop-section [class*="__description"], .key-benefits [class*="__description"] { color: #b4bac2; }
 .value-prop-section__grid { display: grid; grid-template-columns: 1.2fr repeat(3, 1fr); gap: 24px; align-items: stretch; }
-.card-value-prop-section, .key-benefits li, .key-benefits [class*="card"] { height: 100%; background: var(--ink-2); border: 1px solid rgba(255,255,255,.07); border-top: 3px solid var(--gold); border-radius: var(--radius); padding: 28px; }
+.card-value-prop-section, .key-benefits article { height: 100%; background: var(--ink-2); border: 1px solid rgba(255,255,255,.07); border-top: 3px solid var(--gold); border-radius: var(--radius); padding: 28px; }
 .key-benefits ul, .key-benefits__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; list-style: none; padding: 0; margin-top: 32px; }
 .key-benefits li { color: #c3c8ce; }
 .key-benefits li strong, .key-benefits li h3, .key-benefits li h4 { display: block; color: #fff; font-family: var(--font-head); margin-bottom: 6px; }
@@ -339,3 +339,29 @@ main .center--all { text-align: center; }
 
 main .hero-section [class*="__description"], main .other-hero-section [class*="__description"], main .single-post-3-hero__excerpt { color: rgba(255,255,255,.84); }
 main .hero-section a[class*="btn-outline"], main .hero-section .hero-section__feature-button { color: var(--gold-2) !important; border-color: var(--gold); background: transparent; }
+
+/* Home swatches: three chips per row; quartz/metallic rows are text-only until photos exist */
+main .swatch-section ul.swatch-section__row-img > li:nth-child(n+4) { display: none; }
+.swatch-section__description ul { display: block !important; columns: auto; }
+main .swatch-section__quartz-container-img { display: none; }
+main .swatch-section__container ~ .swatch-section__container .swatch-section__container-img { display: none; }
+main .swatch-section__quartz-container, main .swatch-section__container ~ .swatch-section__container { grid-template-columns: 1fr; max-width: 820px; background: #fff; border-radius: var(--radius); padding: 32px; box-shadow: var(--shadow); }
+
+/* Key benefits: one card per item */
+.key-benefits li.card-value-prop-section__wrapper { background: none; border: 0; padding: 0; }
+.key-benefits template { display: none; }
+
+/* Service pages: intro card + photos */
+main .about-service__container { display: grid; grid-template-columns: 1.2fr .8fr; grid-template-areas: "top img" "inner img"; gap: 24px; align-items: stretch; }
+.about-service__container > .card-about-service__top { grid-area: top; }
+.about-service__container > .about-service__inner-container { grid-area: inner; display: grid; grid-template-columns: .8fr 1.2fr; gap: 24px; align-items: stretch; }
+.about-service__container > .about-service__img-wrapper-1 { grid-area: img; }
+.about-service__img-wrapper-1 img { height: 100%; aspect-ratio: auto; min-height: 420px; }
+.about-service__inner-container .about-service__img-wrapper-2 { margin: 0; }
+.about-service__inner-container .about-service__img-wrapper-2 img { height: 100%; aspect-ratio: auto; min-height: 220px; }
+.card-about-service__subheading { font-size: 1.4rem; }
+@media (max-width: 960px) {
+  main .about-service__container { grid-template-columns: 1fr; grid-template-areas: "top" "inner" "img"; }
+  .about-service__img-wrapper-1 img { min-height: 0; aspect-ratio: 16/10; }
+}
+@media (max-width: 600px) { .about-service__container > .about-service__inner-container { grid-template-columns: 1fr; } }
