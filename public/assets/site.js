@@ -13,6 +13,28 @@
     const mark = () => { if (img.dataset.ph) return; const tile = img.closest('ul li'); if (tile && tile.closest('[class*="gallery"], [class*="swatch"], .isotope')) { tile.hidden = true; tile.style.display = 'none'; return; } img.dataset.ph = '1'; img.classList.add('img-missing'); img.src = '/assets/placeholder.svg'; };
     if (img.complete && img.naturalWidth === 0) mark(); else img.addEventListener('error', mark);
   });
+  // Photo lightbox for gallery links marked data-lightbox.
+  const links = [...document.querySelectorAll('a[data-lightbox]')];
+  if (links.length) {
+    const box = document.createElement('div');
+    box.className = 'lightbox'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'Photo viewer');
+    box.innerHTML = '<figure><img alt=""><figcaption></figcaption></figure><button class="lightbox__close" aria-label="Close">×</button><button class="lightbox__prev" aria-label="Previous photo">‹</button><button class="lightbox__next" aria-label="Next photo">›</button>';
+    document.body.appendChild(box);
+    const img = box.querySelector('img'), cap = box.querySelector('figcaption');
+    let idx = 0, last = null, x0 = null;
+    const visible = () => links.filter(a => !a.closest('li[hidden]'));
+    const show = i => { const list = visible(); idx = (i + list.length) % list.length; const a = list[idx]; img.src = a.href; img.alt = a.querySelector('img')?.alt || ''; cap.textContent = a.dataset.caption || ''; };
+    const open = a => { last = a; show(visible().indexOf(a)); box.classList.add('is-open'); document.body.classList.add('lightbox-open'); box.querySelector('.lightbox__close').focus(); };
+    const close = () => { box.classList.remove('is-open'); document.body.classList.remove('lightbox-open'); img.removeAttribute('src'); last && last.focus(); };
+    links.forEach(a => a.addEventListener('click', e => { e.preventDefault(); open(a); }));
+    box.querySelector('.lightbox__close').addEventListener('click', close);
+    box.querySelector('.lightbox__prev').addEventListener('click', () => show(idx - 1));
+    box.querySelector('.lightbox__next').addEventListener('click', () => show(idx + 1));
+    box.addEventListener('click', e => { if (e.target === box) close(); });
+    document.addEventListener('keydown', e => { if (!box.classList.contains('is-open')) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(idx - 1); if (e.key === 'ArrowRight') show(idx + 1); });
+    box.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+    box.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) show(idx + (dx < 0 ? 1 : -1)); x0 = null; });
+  }
   document.querySelectorAll('form.quote-form').forEach(form => {
     form.addEventListener('submit', async e => {
       e.preventDefault();
