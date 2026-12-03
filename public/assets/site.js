@@ -40,7 +40,7 @@
         status.textContent = "Thanks! We got your message and will reach out shortly.";
       } catch (err) {
         status.classList.add('is-error');
-        status.innerHTML = 'Sorry, that didn’t go through. Please call <a href="tel:+18302672964">(830) 267-2964</a> or email <a href="mailto:ryan@epoxyelitellc.com">ryan@epoxyelitellc.com</a>.';
+        status.innerHTML = 'Sorry, that didn’t go through. Please call <a href="tel:+18303354347">(830) 335-4347</a> or email <a href="mailto:ryan@epoxyelitellc.com">ryan@epoxyelitellc.com</a>.';
       } finally { btn.disabled = false; }
     });
   });
