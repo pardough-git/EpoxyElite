@@ -16,5 +16,6 @@
     { "pattern": "www.epoxyelitellc.com", "custom_domain": true }
   ],
   "workers_dev": true,
+  "vars": { "SMTP_USER": "ryan@epoxyelitellc.com", "LEAD_TO": "ryan@epoxyelitellc.com" },
   "observability": { "enabled": true }
 }

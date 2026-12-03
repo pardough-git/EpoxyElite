@@ -1,4 +1,5 @@
 // Epoxy Elite site worker: serves static assets and handles the quote form.
+import { sendMail } from './smtp.js';
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
 async function handleContact(request, env) {
@@ -12,6 +13,32 @@ async function handleContact(request, env) {
   if (!entry.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(entry.email) || !entry.message) return json({ ok: false, error: 'Please fill in your name, a valid email and a message.' }, 400);
   const id = `${entry.at}_${crypto.randomUUID().slice(0, 8)}`;
   await env.LEADS.put(`lead:${id}`, JSON.stringify(entry));
+  // Email the lead through Google Workspace. The lead is already saved, so a mail failure
+  // is logged rather than shown to the visitor.
+  if (env.SMTP_PASS) {
+    const safeReply = entry.email.replace(/[\r\n<>]/g, '');
+    const text = [
+      `New quote request from the website`,
+      ``,
+      `Name:  ${entry.name}`,
+      `Email: ${entry.email}`,
+      `Phone: ${entry.phone || '(not given)'}`,
+      ``,
+      `Project details:`,
+      entry.message,
+      ``,
+      `Sent from ${entry.page || 'epoxyelitellc.com'} at ${entry.at}`,
+    ].join('\n');
+    try {
+      await sendMail({ host: 'smtp.gmail.com', user: env.SMTP_USER, pass: env.SMTP_PASS, from: env.SMTP_USER,
+        to: env.LEAD_TO, replyTo: `${entry.name.replace(/[\r\n"<>]/g, '')} <${safeReply}>`,
+        subject: `New quote request: ${entry.name.replace(/[\r\n]/g, ' ').slice(0, 80)}`, text });
+    } catch (err) {
+      console.error('Lead email failed', id, err.message);
+    }
+  } else {
+    console.warn('SMTP_PASS not set; lead saved to KV only', id);
+  }
   return json({ ok: true });
 }
 

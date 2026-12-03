@@ -7,7 +7,10 @@ The website for [epoxyelitellc.com](https://epoxyelitellc.com), hosted on Cloudf
 - `public/` is the website: plain HTML pages, plus `assets/` (CSS, JS, icons) and `images/`.
   Each page lives at `public/<path>/index.html`, matching its URL.
 - `src/worker.js` serves those files, redirects `www` to the bare domain, and receives the
-  quote form at `/api/contact` (submissions are saved in the `LEADS` KV store).
+  quote form at `/api/contact`. Each submission is saved in the `LEADS` KV store and emailed
+  to `LEAD_TO` through Google Workspace SMTP (`src/smtp.js`), signed in as `SMTP_USER` with the
+  app password stored as the Worker secret `SMTP_PASS` (set it in the Cloudflare dashboard:
+  Workers & Pages › epoxyelite-site › Settings › Variables and Secrets).
 - Every push to `main` deploys automatically through `.github/workflows/deploy.yml`.
   It needs a repository secret named `CLOUDFLARE_API_TOKEN`.
 
