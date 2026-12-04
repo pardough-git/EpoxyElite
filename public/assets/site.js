@@ -74,15 +74,7 @@
         const res = await fetch('/api/contact', { method: 'POST', body: fd, headers: { Accept: 'application/json' }, signal: ac.signal }).finally(() => clearTimeout(timer));
         const data = await res.json().catch(() => ({}));
         if (!res.ok || !data.ok) throw new Error(data.error || 'Something went wrong');
-        // Also email the lead to Ryan via FormSubmit. keepalive lets it finish after we leave the page.
-        try {
-          fetch('https://formsubmit.co/ajax/ryan@epoxyelitellc.com', {
-            method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ _subject: 'New quote request: ' + String(fd.get('name') || '').slice(0, 80), _template: 'table', _captcha: 'false',
-              _replyto: fd.get('email'), Name: fd.get('name'), Email: fd.get('email'), Phone: fd.get('phone') || '(not given)',
-              'Project details': fd.get('message'), Page: location.pathname }),
-          }).catch(() => {});
-        } catch (_) {}
+        // The worker saves the lead and emails it to Ryan through Google Workspace.
         location.href = '/thank-you/';
       } catch (err) {
         if (btn) { btn.disabled = false; btn.textContent = label; }
