@@ -3,11 +3,13 @@ import { sendMail } from './smtp.js';
 const json = (body, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json' } });
 
 async function handleContact(request, env) {
+  const wantsHtml = !(request.headers.get('accept') || '').includes('application/json');
+  const done = () => wantsHtml ? Response.redirect(new URL('/thank-you/', request.url).toString(), 303) : json({ ok: true });
   if (request.method !== 'POST') return json({ ok: false, error: 'Method not allowed' }, 405);
   let form;
   try { form = await request.formData(); } catch { return json({ ok: false, error: 'Bad request' }, 400); }
   const get = k => String(form.get(k) || '').trim().slice(0, 5000);
-  if (get('company')) return json({ ok: true }); // honeypot: pretend success for bots
+  if (get('company')) return done(); // honeypot: pretend success for bots
   const entry = { name: get('name'), email: get('email'), phone: get('phone'), message: get('message'),
     page: request.headers.get('referer') || '', ip: request.headers.get('cf-connecting-ip') || '', at: new Date().toISOString() };
   if (!entry.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(entry.email) || !entry.message) return json({ ok: false, error: 'Please fill in your name, a valid email and a message.' }, 400);
@@ -37,7 +39,7 @@ async function handleContact(request, env) {
       console.error('Lead email failed', id, err.message);
     }
   }
-  return json({ ok: true });
+  return done();
 }
 
 export default {
