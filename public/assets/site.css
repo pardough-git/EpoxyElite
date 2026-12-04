@@ -5,6 +5,7 @@
   --ink-3: #2b333d;
   --gold: #c9a24a;
   --gold-2: #e0bd6a;
+  --gold-text: #7a5f1c; /* gold for text on light backgrounds (WCAG AA) */
   --paper: #f7f5f0;
   --white: #ffffff;
   --text: #262b31;
@@ -24,7 +25,7 @@ html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--white); color: var(--text); font: 17px/1.65 var(--font-body); overflow-x: hidden; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
-main a:not(.btn):not([class*="btn"]):not([class*="card"]) { color: #8a6a1f; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+main a:not(.btn):not([class*="btn"]):not([class*="card"]) { color: var(--gold-text); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 h1, h2, h3, h4, h5, dt { font-family: var(--font-head); line-height: 1.2; color: var(--ink); margin: 0 0 .5em; letter-spacing: -.01em; }
 h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); font-weight: 800; }
 h2 { font-size: clamp(1.7rem, 3.2vw, 2.5rem); font-weight: 700; }
@@ -116,7 +117,7 @@ main [class$="__container"], main [class*="__container "] { max-width: var(--wra
 main [class*="__container"] [class*="__container"] { padding: 0; max-width: none; margin: 0; }
 main [class*="__heading"] { margin-bottom: .45em; }
 main [class*="__description"], main [class*="__excerpt"] { color: var(--muted); }
-main [class*="__tagline"], .mission-section__tagline { font: 700 .82rem/1.3 var(--font-head); color: #9a7a2c; letter-spacing: .14em; text-transform: uppercase; margin-bottom: .8em; }
+main [class*="__tagline"], .mission-section__tagline { font: 700 .82rem/1.3 var(--font-head); color: var(--gold-text); letter-spacing: .14em; text-transform: uppercase; margin-bottom: .8em; }
 main [class*="__tagline"] p { margin: 0; }
 main figure { margin: 0; }
 main ul[class*="__grid"], main ul[class*="__list"], main ul[class*="-list"], main ul[class*="__gallery"], main ul.splide__list, main ul[class*="images"] { list-style: none; padding: 0; margin: 0; }
@@ -227,12 +228,12 @@ main .swatch-section ul.swatch-section__row-img, main .swatch-section ul.swatch-
 .blogs-section .splide__list > :nth-child(n+4) { display: none; }
 .card-services__heading { font-size: 1.25rem; }
 .card-services { display: flex; flex-direction: column; height: 100%; }
-.card-services__info { color: #8a6a1f; font: 700 .9rem var(--font-head); margin: 0; padding: 0 22px 22px; }
+.card-services__info { color: var(--gold-text); font: 700 .9rem var(--font-head); margin: 0; padding: 0 22px 22px; }
 .blogs-section__control-container, .blogs-section__arrow { display: none; }
 .card-blogs-section, .card-blogs__wrapper > * { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; height: 100%; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow); }
 .card-blogs-section__title a, .card-blogs__title a { color: var(--ink) !important; text-decoration: none; }
 .card-blogs-section__title, .card-blogs__title { font-size: 1.15rem; }
-.card-blogs-section__read-time, .card-blogs__read-time { font: 600 .78rem var(--font-head); letter-spacing: .1em; text-transform: uppercase; color: #9a7a2c; }
+.card-blogs-section__read-time, .card-blogs__read-time { font: 600 .78rem var(--font-head); letter-spacing: .1em; text-transform: uppercase; color: var(--gold-text); }
 .card-blogs-section__excerpt { font-size: .95rem; color: var(--muted); }
 .card-blogs-section__img img, .card-blogs__img img { width: 100%; aspect-ratio: 16/9; }
 
@@ -286,7 +287,7 @@ main .swatch-section ul.swatch-section__row-img, main .swatch-section ul.swatch-
 .contact-section__grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 5vw, 64px); }
 .contact-section__container-list ul, .contact-section ul { list-style: none; padding: 0; }
 .contact-section__contact-element { display: block; padding: 18px 0; border-bottom: 1px solid var(--line); }
-.contact-section__contact-heading { font: 700 .8rem var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: #9a7a2c; margin: 0 0 4px; }
+.contact-section__contact-heading { font: 700 .8rem var(--font-head); letter-spacing: .12em; text-transform: uppercase; color: var(--gold-text); margin: 0 0 4px; }
 .contact-section__contact-info, .contact-section__contact-link { font: 600 1.2rem var(--font-head); color: var(--ink) !important; text-decoration: none; }
 .contact-section__form-div { background: var(--paper); border-radius: var(--radius); padding: clamp(22px, 3vw, 36px); }
 .contact-section__container-social { display: none; }
@@ -392,9 +393,9 @@ main .about-service__container { display: grid; grid-template-columns: 1.2fr .8f
 .faq-item { border-bottom: 1px solid var(--line); }
 .faq-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 2px; font: 600 1.08rem/1.4 var(--font-head); color: var(--ink); }
 .faq-item summary::-webkit-details-marker { display: none; }
-.faq-item summary::after { content: "+"; flex: 0 0 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #f3eee2; color: #8a6a1f; font: 500 1.3rem/1 var(--font-body); transition: transform .2s, background .2s; }
+.faq-item summary::after { content: "+"; flex: 0 0 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: #f3eee2; color: var(--gold-text); font: 500 1.3rem/1 var(--font-body); transition: transform .2s, background .2s; }
 .faq-item[open] summary::after { transform: rotate(45deg); background: var(--gold); color: var(--ink); }
-.faq-item summary:hover { color: #8a6a1f; }
+.faq-item summary:hover { color: var(--gold-text); }
 .faq-item summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 6px; }
 .faq-item__answer { padding: 0 48px 22px 2px; color: var(--muted); }
 .faq-item__answer p { margin: 0; }
@@ -417,7 +418,7 @@ main a.btn--ghost:hover, .btn--ghost:hover { border-color: var(--gold-2) !import
 .mosaic__item a:hover img, .mosaic__item a:focus-visible img { transform: scale(1.04); }
 .mosaic__caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 28px 14px 10px; color: #fff; font: 600 .85rem/1.3 var(--font-head); background: linear-gradient(transparent, rgba(0,0,0,.65)); opacity: 0; transition: opacity .25s; }
 .mosaic__item a:hover .mosaic__caption, .mosaic__item a:focus-visible .mosaic__caption { opacity: 1; }
-.mosaic__note { text-align: center; color: #7a7f86; font-size: .9rem; margin-top: 18px; }
+.mosaic__note { text-align: center; color: #5f646b; font-size: .9rem; margin-top: 18px; }
 @media (max-width: 900px) { .mosaic { grid-template-columns: repeat(3, 1fr); grid-auto-rows: 170px; } }
 @media (max-width: 600px) {
   .mosaic { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; gap: 8px; }
@@ -471,3 +472,16 @@ main a.btn--outline-dark { background: transparent; border-color: var(--ink); co
 .contact-section__contact-element dd { margin: 0; overflow-wrap: anywhere; }
 .contact-section__contact-info, .contact-section__contact-link { font-size: 1.05rem; }
 @media (max-width: 700px) { .contact-section__container-list { grid-template-columns: 1fr; } }
+
+/* ---------- Contrast safety net for dark sections ---------- */
+/* Anything that sits on the dark ink backgrounds gets light text, whatever its tag. */
+.key-benefits dt, .key-benefits [class*="__heading"], .key-benefits strong,
+.value-prop-section dt, .value-prop-section [class*="__heading"],
+.cta-section h2, .cta-section h3, .cta-section [class*="__heading"],
+.faq-page__cta h2, .site-footer h2, .site-footer h3, .site-footer h4 { color: #fff !important; }
+.key-benefits dd, .key-benefits p, .value-prop-section dd, .value-prop-section p { color: #c9ced4; }
+.key-benefits [class*="__tagline"], .value-prop-section [class*="__tagline"], .cta-section [class*="__tagline"],
+.hero-section [class*="__tagline"], .other-hero-section [class*="__tagline"] { color: var(--gold-2); }
+main .key-benefits a:not([class*="btn"]), main .value-prop-section a:not([class*="btn"]), main .cta-section a:not([class*="btn"]),
+main .hero-section a:not([class*="btn"]), main .other-hero-section a:not([class*="btn"]),
+main .faq-page__cta a:not([class*="btn"]) { color: var(--gold-2) !important; }
