@@ -42,6 +42,33 @@ async function handleContact(request, env) {
   return done();
 }
 
+// Old WordPress addresses that Google or other sites may still link to.
+const REDIRECTS = {
+  '/index.php': '/', '/home/': '/', '/services/': '/flooring-services/', '/type-of-epoxy/': '/types-of-epoxy/',
+  '/epoxy-flooring/': '/flooring-services/', '/gallery/': '/flooring-gallery/', '/faq/': '/epoxy-faq/',
+  '/about/': '/about-your-flooring-experts/', '/about-us/': '/about-your-flooring-experts/', '/contact/': '/contact-us/',
+  '/reviews/': '/testimonials/', '/feed/': '/blog/', '/comments/feed/': '/blog/', '/privacy-policy/': '/',
+  '/sitemap_index.xml': '/sitemap.xml', '/wp-sitemap.xml': '/sitemap.xml', '/sitemap.xml.gz': '/sitemap.xml',
+  '/austin/': '/epoxy-flooring-austin-tx/', '/san-antonio/': '/epoxy-flooring-san-antonio-tx/',
+  '/new-braunfels/': '/epoxy-flooring-new-braunfels-tx/', '/san-marcos/': '/epoxy-flooring-san-marcos-tx/',
+};
+const LONG_CACHE = /^\/(images|assets)\//;
+
+function oldUrl(url) {
+  const p = url.pathname;
+  const key = p.endsWith('/') || p.includes('.') ? p : p + '/';
+  if (REDIRECTS[key]) return REDIRECTS[key];
+  if (p.startsWith('/wp-content/uploads/')) return '/images/' + p.slice('/wp-content/uploads/'.length);
+  if (/^\/[a-z0-9_-]*sitemap[a-z0-9_-]*\.xml$/i.test(p) && p !== '/sitemap.xml') return '/sitemap.xml';
+  if (/^\/(wp-admin|wp-login\.php|wp-json|xmlrpc\.php)/.test(p)) return '/';
+  if (/^\/(category|tag|author)\/.+/.test(p) && p !== '/category/uncategorized/') return '/blog/';
+  if (/^\/blog\/page\/\d+\/?$/.test(p)) return '/blog/';
+  if (/\/feed\/?$/.test(p)) return p.replace(/feed\/?$/, '');
+  const q = url.searchParams;
+  if (p === '/' && (q.has('p') || q.has('page_id') || q.has('s') || q.has('cat'))) return q.get('page_id') === '188' ? '/epoxy-faq/' : '/';
+  return null;
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -50,6 +77,19 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     if (url.pathname === '/api/contact') return handleContact(request, env);
-    return env.ASSETS.fetch(request);
+    const target = oldUrl(url);
+    if (target) return Response.redirect(new URL(target, url.origin).toString(), 301);
+
+    let res = await env.ASSETS.fetch(request);
+    // Asset server adds or drops trailing slashes with a temporary 307; make it permanent for Google.
+    if (res.status === 307 && res.headers.get('location')) {
+      return Response.redirect(new URL(res.headers.get('location'), url.origin).toString(), 301);
+    }
+    const headers = new Headers(res.headers);
+    let changed = false;
+    if (res.ok && LONG_CACHE.test(url.pathname)) { headers.set('cache-control', 'public, max-age=2592000'); changed = true; }
+    // Keep the workers.dev preview address out of Google; only the real domain should be indexed.
+    if (url.hostname !== 'epoxyelitellc.com') { headers.set('x-robots-tag', 'noindex'); changed = true; }
+    return changed ? new Response(res.body, { status: res.status, statusText: res.statusText, headers }) : res;
   },
 };

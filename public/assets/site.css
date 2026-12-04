@@ -449,3 +449,14 @@ body.lightbox-open { overflow: hidden; }
 main a.btn--outline-dark { background: transparent; border-color: var(--ink); color: var(--ink) !important; }
 .quote-form__status { margin: 10px 0 0; font-size: .95rem; min-height: 1.2em; }
 .quote-form__status.is-error { color: #a12b1f; }
+
+/* Service-area (town) pages */
+.town-page { padding: clamp(48px, 7vw, 90px) 0; }
+.town-page .wrap { max-width: 860px; }
+.town-page h2 { font-size: clamp(1.4rem, 2.4vw, 1.9rem); margin: 1.6em 0 .5em; }
+.town-page h2:first-child { margin-top: 0; }
+.town-page p, .town-page li { line-height: 1.7; }
+.town-page ul, .town-page ol { padding-left: 1.3em; }
+.town-page li { margin: .4em 0; }
+.footer-areas { font-size: .92rem; }
+.footer-areas a { white-space: nowrap; }
